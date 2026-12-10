@@ -16,8 +16,7 @@ from flask import Flask, render_template, request, jsonify
 from train_recommender import recommend_faculty, get_recommender_assets, DATA_DIR, load_datasets
 
 app = Flask(__name__)
-
-# Ensure trained supervised model exists before serving
+# Make sure trained supervised model exists before serving
 MODEL_PATH = f"{DATA_DIR}/model.joblib"
 if not os.path.exists(MODEL_PATH):
     print("Pre-trained model not found. Training supervised model...")
@@ -29,7 +28,6 @@ if not os.path.exists(MODEL_PATH):
 def index():
     """Renders the main interactive NexusScholar dashboard."""
     return render_template("index.html")
-
 
 @app.route("/api/recommend", methods=["GET", "POST"])
 def api_recommend():
@@ -49,7 +47,7 @@ def api_recommend():
     if not query:
         return jsonify({"success": False, "error": "Query parameter cannot be empty."}), 400
 
-    # Clamp top_k within reasonable bounds
+    # Clamp top_k within the reasonable bounds
     top_k = max(1, min(top_k, 25))
 
     try:
